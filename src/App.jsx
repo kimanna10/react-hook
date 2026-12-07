@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import RegistrationForm from './components/RegistrationForm'
+import Timer from './components/Timer'
 import './App.css'
 
 const initialData = {
@@ -20,6 +21,19 @@ function App() {
   const [formData, setFormData] = useState(initialData)
   const [errors, setErrors] = useState({})
   const [isSubmitted, setIsSubmitted] = useState(false)
+
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("theme") === "dark"
+  })
+
+  // localStorage.setItem("theme", "dark");
+  // localStorage.getItem("theme");
+  // localStorage.removeItem("theme");
+
+  useEffect(() => {
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+    console.log(localStorage.getItem("theme"))
+  }, [darkMode])
 
   function handleChange(event) {
     const { name, value, type, checked } = event.target
@@ -44,7 +58,6 @@ function App() {
         ? prev.interests.filter((item) => item !== interest) : [...prev.interests, interest],
     }))
   }
-
 
   function validateForm() {
     const newErrors = {}
@@ -116,9 +129,11 @@ function App() {
   }
 
 
-
   return (
-    <main>
+    <main className={` ${darkMode ? "dark" : "light"} dark:bg-indigo-950 bg-emerald-100 dark:text-white`}>
+      <button onClick={() => setDarkMode(prev => !prev)} className="p-4 rounded-3xl bg-amber-300 text-black">
+        {darkMode ? "Light" : "Dark"}
+      </button>
       <RegistrationForm
         formData={formData}
         errors={errors}
@@ -126,6 +141,7 @@ function App() {
         onInterestsChange={handleInterestsChange}
         onSubmit={handleSubmit}
       />
+      <Timer />
     </main>
   )
 }
