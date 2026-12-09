@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import RegistrationForm from './components/RegistrationForm'
 import Timer from './components/Timer'
+import Clock from './components/Clock'
+import UserList from './components/UserList'
 import './App.css'
 
 const initialData = {
@@ -142,6 +144,8 @@ function App() {
         onSubmit={handleSubmit}
       />
       <Timer />
+      <Clock />
+      <UserList />
     </main>
   )
 }
