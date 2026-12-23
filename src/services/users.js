@@ -8,3 +8,5 @@ export async function getUsers() {
   const data = await response.json();
   return data;
 }
+
+const users = [{}, {}];

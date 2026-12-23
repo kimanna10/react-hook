@@ -2,6 +2,7 @@ import { useAuth } from "../context/AuthContext"
 function Profile() {
     const { user, logout } = useAuth() // вытащить из коробки
 
+
     return (
         <main>
             <div>

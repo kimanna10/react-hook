@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import RegistrationForm from './RegistrationForm'
 import Timer from './Timer'
 import Clock from './Clock'
 import UserList from './UserList'
 import { useTheme } from "../context/ThemeContext"
 import Button from "./Button"
+import HooksExample from './HooksExample'
 
 
 const initialData = {
@@ -134,6 +135,9 @@ function Main() {
     //   console.log(localStorage.getItem("theme"))
     // }, [darkMode])
 
+
+    const clockRef = useRef(null)
+
     return (
         // <main className={` ${darkMode ? "dark" : "light"} dark:bg-indigo-950 bg-emerald-100 dark:text-white`}>
         // <button onClick={() => setDarkMode(prev => !prev)} className="p-4 rounded-3xl bg-amber-300 text-black">
@@ -148,8 +152,9 @@ function Main() {
                 onInterestsChange={handleInterestsChange}
                 onSubmit={handleSubmit}
             />
+            <HooksExample sectionRef={clockRef} />
             <Timer />
-            <Clock />
+            <Clock sectionRef={clockRef} />
             <UserList />
         </main>
     )

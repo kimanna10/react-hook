@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 
-function Clock() {
+function Clock({ sectionRef }) {
     const [time, setTime] = useState(new Date())
     const [format, setFormat] = useState("24")
 
@@ -11,8 +11,11 @@ function Clock() {
         return () => clearInterval(clock)
     }, [])
 
+
+
+
     return (
-        <div className="p-4 space-y-2">
+        <div className="p-4 space-y-2" ref={sectionRef} >
             <h2 className="">Digital Clock</h2>
             <p>{time.toLocaleTimeString("ru-RU", {
                 hour12: format === "12"
